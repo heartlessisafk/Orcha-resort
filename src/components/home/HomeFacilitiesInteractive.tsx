@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -186,6 +186,64 @@ const KALEVA_PHOTOS: FacilityPhoto[] = [
 export function HomeFacilitiesInteractive() {
   // Betwa View Dining is selected by default on initial page load (Phase 1)
   const [activeCategory, setActiveCategory] = useState<FacilityId>("betwa-dining");
+  const riversideNodeRef = useRef<HTMLDivElement | null>(null);
+  const pendingMobileScrollRef = useRef(false);
+
+  const isMobileViewport = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 767px)").matches;
+
+  const scrollToRiversideSection = useCallback((target: HTMLDivElement) => {
+    const header = document.querySelector("header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 80;
+    const offset = headerHeight + 16;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - offset;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth",
+    });
+  }, []);
+
+  const setRiversideSectionRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      riversideNodeRef.current = node;
+      if (node && pendingMobileScrollRef.current) {
+        pendingMobileScrollRef.current = false;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            scrollToRiversideSection(node);
+          });
+        });
+      }
+    },
+    [scrollToRiversideSection]
+  );
+
+  const handleBetwaMobileScroll = useCallback(
+    (e?: React.MouseEvent) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!isMobileViewport()) {
+        setActiveCategory("betwa-dining");
+        return;
+      }
+
+      if (activeCategory === "betwa-dining" && riversideNodeRef.current) {
+        const node = riversideNodeRef.current;
+        requestAnimationFrame(() => {
+          scrollToRiversideSection(node);
+        });
+      } else {
+        pendingMobileScrollRef.current = true;
+        setActiveCategory("betwa-dining");
+      }
+    },
+    [activeCategory, scrollToRiversideSection]
+  );
 
   return (
     <div className="w-full space-y-8 sm:space-y-10">
@@ -199,21 +257,15 @@ export function HomeFacilitiesInteractive() {
           const isActive = activeCategory === facility.id;
           const Icon = facility.icon;
 
-          return (
-            <button
-              key={facility.id}
-              role="tab"
-              id={`tab-${facility.id}`}
-              aria-selected={isActive}
-              aria-controls={`panel-${facility.id}`}
-              onClick={() => setActiveCategory(facility.id)}
-              className={cn(
-                "group relative text-left w-full p-6 sm:p-7 rounded-luxury transition-all duration-300 ease-out flex flex-col justify-between h-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2",
-                isActive
-                  ? "bg-white border-2 border-brand-gold shadow-card ring-1 ring-brand-gold/30 -translate-y-1"
-                  : "bg-white/80 hover:bg-white border border-brand-charcoal/10 shadow-subtle hover:shadow-hover hover:-translate-y-1 hover:border-brand-gold/40"
-              )}
-            >
+          const cardClasses = cn(
+            "group relative text-left w-full p-6 sm:p-7 rounded-luxury transition-all duration-300 ease-out flex flex-col justify-between h-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2",
+            isActive
+              ? "bg-white border-2 border-brand-gold shadow-card ring-1 ring-brand-gold/30 -translate-y-1"
+              : "bg-white/80 hover:bg-white border border-brand-charcoal/10 shadow-subtle hover:shadow-hover hover:-translate-y-1 hover:border-brand-gold/40"
+          );
+
+          const cardInner = (
+            <>
               <div className="space-y-3 w-full">
                 {/* Icon Container */}
                 <div className="flex items-center justify-between">
@@ -253,28 +305,86 @@ export function HomeFacilitiesInteractive() {
 
               {/* Bottom Action Cue */}
               <div className="pt-4 flex items-center justify-between border-t border-brand-charcoal/5 mt-4">
-                <span
-                  className={cn(
-                    "text-xs font-sans font-medium transition-colors flex items-center gap-1.5",
-                    isActive
-                      ? "text-brand-gold font-semibold"
-                      : "text-brand-olive group-hover:text-brand-gold"
-                  )}
-                >
-                  <span>{facility.badge}</span>
-                  <ArrowRight
+                {facility.id === "betwa-dining" ? (
+                  <a
+                    href="#riverside-al-fresco-gastronomy"
+                    onClick={handleBetwaMobileScroll}
                     className={cn(
-                      "w-3.5 h-3.5 transition-transform duration-300",
-                      isActive ? "translate-x-0.5 text-brand-gold" : "group-hover:translate-x-1"
+                      "text-xs font-sans font-medium transition-colors flex items-center gap-1.5 touch-manipulation py-1 -my-1 pr-2 -mr-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
+                      isActive
+                        ? "text-brand-gold font-semibold"
+                        : "text-brand-olive group-hover:text-brand-gold"
                     )}
-                  />
-                </span>
+                  >
+                    <span>{facility.badge}</span>
+                    <ArrowRight
+                      className={cn(
+                        "w-3.5 h-3.5 transition-transform duration-300",
+                        isActive ? "translate-x-0.5 text-brand-gold" : "group-hover:translate-x-1"
+                      )}
+                    />
+                  </a>
+                ) : (
+                  <span
+                    className={cn(
+                      "text-xs font-sans font-medium transition-colors flex items-center gap-1.5",
+                      isActive
+                        ? "text-brand-gold font-semibold"
+                        : "text-brand-olive group-hover:text-brand-gold"
+                    )}
+                  >
+                    <span>{facility.badge}</span>
+                    <ArrowRight
+                      className={cn(
+                        "w-3.5 h-3.5 transition-transform duration-300",
+                        isActive ? "translate-x-0.5 text-brand-gold" : "group-hover:translate-x-1"
+                      )}
+                    />
+                  </span>
+                )}
                 {isActive && (
                   <span className="text-[11px] font-mono font-medium text-brand-gold-dark tracking-wider">
                     VIEWING
                   </span>
                 )}
               </div>
+            </>
+          );
+
+          if (facility.id === "betwa-dining") {
+            return (
+              <div
+                key={facility.id}
+                role="tab"
+                tabIndex={0}
+                id={`tab-${facility.id}`}
+                aria-selected={isActive}
+                aria-controls={`panel-${facility.id}`}
+                onClick={() => handleBetwaMobileScroll()}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleBetwaMobileScroll();
+                  }
+                }}
+                className={cn(cardClasses, "cursor-pointer touch-manipulation")}
+              >
+                {cardInner}
+              </div>
+            );
+          }
+
+          return (
+            <button
+              key={facility.id}
+              role="tab"
+              id={`tab-${facility.id}`}
+              aria-selected={isActive}
+              aria-controls={`panel-${facility.id}`}
+              onClick={() => setActiveCategory(facility.id)}
+              className={cardClasses}
+            >
+              {cardInner}
             </button>
           );
         })}
@@ -290,12 +400,14 @@ export function HomeFacilitiesInteractive() {
         <AnimatePresence mode="wait">
           {activeCategory === "betwa-dining" && (
             <motion.div
+              ref={setRiversideSectionRef}
+              id="riverside-al-fresco-gastronomy"
               key="betwa-dining"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.4, ease: LUXURY_EASE }}
-              className="space-y-6 sm:space-y-8"
+              className="space-y-6 sm:space-y-8 scroll-mt-24"
             >
               {/* Header Bar with Editorial Context & "Go to Library →" Button */}
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-brand-charcoal/10">
