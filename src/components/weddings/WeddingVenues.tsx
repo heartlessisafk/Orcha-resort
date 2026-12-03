@@ -21,8 +21,8 @@ export function WeddingVenues() {
       title: "The Grand Riverfront Banquet Lawns",
       description:
         "An expansive open-air celebration venue set amidst manicured riverside lawns. With ample space for grand stages, dining pavilions, elaborate buffet setups, and royal baraat processions, the lawns offer an enchanting canvas under the starlit Bundelkhand sky.",
-      image: WEDDING_ASSETS.aerialLawnNight.src,
-      alt: WEDDING_ASSETS.aerialLawnNight.alt,
+      image: WEDDING_ASSETS.grandBanquetLawn.src,
+      alt: WEDDING_ASSETS.grandBanquetLawn.alt,
       features: [
         "Sprawling open-sky capacity for grand wedding receptions and large guest gatherings",
         "Dedicated covered entrance promenade for red-carpet VIP guest arrival",

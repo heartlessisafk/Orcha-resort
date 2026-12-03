@@ -59,6 +59,19 @@ export const WEDDING_ASSETS: Record<string, WeddingAsset> = {
     spaceType: "lawn",
   },
 
+  // 2b. HD Grand Banquet Lawn Celebration with Pyrotechnics
+  grandBanquetLawn: {
+    id: "grand-banquet-lawn",
+    title: "The Grand Riverfront Banquet Lawns",
+    description: "Expansive night wedding celebration across the grand banquet lawns featuring an illuminated lotus-crown stage, cold pyrotechnic fireworks, concert lighting trusses, and royal floral mandap decor",
+    src: "/images/weddings/wedding-grand-banquet-lawn.webp",
+    width: 2400,
+    height: 1350,
+    alt: "Grand wedding celebration with fireworks and illuminated lotus stage on the banquet lawns at Orchha Palace",
+    source: "Verified HD event photography (Orchha Palace grand banquet lawn)",
+    spaceType: "lawn",
+  },
+
   // 3. Grand Reception Stage with Jaali & Chandeliers
   grandReceptionStage: {
     id: "grand-reception-stage",
