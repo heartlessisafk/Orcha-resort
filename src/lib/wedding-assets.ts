@@ -12,6 +12,9 @@ export interface WeddingAsset {
   title: string;
   description: string;
   src: string;
+  mobileSrc?: string;
+  avifSrc?: string;
+  mobileAvifSrc?: string;
   width: number;
   height: number;
   alt: string;
@@ -20,16 +23,19 @@ export interface WeddingAsset {
 }
 
 export const WEDDING_ASSETS: Record<string, WeddingAsset> = {
-  // 1. Royal Couple Celebration & Floral Canopy Walk (Main Wedding Hero)
+  // 1. Royal Couple Celebration & Lotus Mandap Under Night Fireworks (Main Wedding Hero)
   royalCoupleMandap: {
     id: "royal-couple-mandap",
-    title: "Royal Couple Celebration & Floral Canopy Walk",
-    description: "Bride and groom walking hand in hand under an illuminated royal floral canopy with crystal chandeliers and draped pavilions at The Orchha Resort",
-    src: "/images/weddings/wedding-royal-couple-mandap.jpg",
-    width: 1920,
-    height: 1087,
-    alt: "Bride and groom under the illuminated royal floral canopy with crystal chandeliers at The Orchha Resort",
-    source: "Authentic Orchha Resort wedding photography",
+    title: "Royal Couple Celebration Under Illuminated Lotus Mandap",
+    description: "Bride and groom holding hands beneath a grand illuminated lotus-petal wedding pavilion with crystal chandeliers, floral cascades, and night fireworks at Orchha Palace",
+    src: "/images/weddings/wedding-hero-desktop.webp",
+    mobileSrc: "/images/weddings/wedding-hero-mobile.webp",
+    avifSrc: "/images/weddings/wedding-hero-desktop.avif",
+    mobileAvifSrc: "/images/weddings/wedding-hero-mobile.avif",
+    width: 2400,
+    height: 1350,
+    alt: "Bride and groom holding hands beneath an illuminated lotus wedding pavilion with floral cascades and fireworks under the night sky",
+    source: "Authentic Orchha Palace Ultra-HD wedding photography (2400x1350)",
     spaceType: "celebration",
   },
 
@@ -59,15 +65,15 @@ export const WEDDING_ASSETS: Record<string, WeddingAsset> = {
     spaceType: "lawn",
   },
 
-  // 2b. HD Grand Banquet Lawn Celebration with Pyrotechnics
+  // 2b. HD Grand Banquet Lawn Setup (Jeja Bagh)
   grandBanquetLawn: {
     id: "grand-banquet-lawn",
     title: "The Grand Riverfront Banquet Lawns",
-    description: "Expansive night wedding celebration across the grand banquet lawns featuring an illuminated lotus-crown stage, cold pyrotechnic fireworks, concert lighting trusses, and royal floral mandap decor",
+    description: "Expansive manicured outdoor wedding banquet lawn framed by carved Bundela sandstone walls and red sandstone palace pavilions",
     src: "/images/weddings/wedding-grand-banquet-lawn.webp",
-    width: 2400,
-    height: 1350,
-    alt: "Grand wedding celebration with fireworks and illuminated lotus stage on the banquet lawns at Orchha Palace",
+    width: 1600,
+    height: 1085,
+    alt: "Grand outdoor wedding banquet lawn setup framed by sandstone heritage arches and carved stone walls at Orchha Palace",
     source: "Verified HD event photography (Orchha Palace grand banquet lawn)",
     spaceType: "lawn",
   },

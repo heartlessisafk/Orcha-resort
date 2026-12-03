@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     url: "https://www.orchharesort.com/weddings",
     images: [
       {
-        url: "/images/weddings/wedding-sangeet-celebration.jpg",
-        width: 1024,
-        height: 576,
+        url: "/images/weddings/wedding-hero-desktop.webp",
+        width: 2400,
+        height: 1350,
         alt: "Royal Wedding Celebration at The Orchha Resort",
       },
     ],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: "Royal Destination Weddings | The Orchha Resort",
     description:
       "Celebrate love where royal heritage meets sacred waters. Sprawling banquet lawns, opulent stages, and personalized Bundelkhand hospitality.",
-    images: ["/images/weddings/wedding-sangeet-celebration.jpg"],
+    images: ["/images/weddings/wedding-hero-desktop.webp"],
   },
 };
 
